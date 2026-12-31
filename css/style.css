@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Portfolio de Ghislain Tchomne
+   Mobile d'abord. Deux thèmes : [data-mode="sombre"] (défaut) et "clair".
+   ========================================================================== */
+
+/* --- Jetons ------------------------------------------------------------- */
+:root {
+  --fond: #0b0b0c;  --surface: #151517;  --encre: #fff;  --doux: #a9a9b0;
+  --trait: #ffffff24;  --accent: #ff4d2e;  --lueur: #ff4d2e38;  --verre: #0b0b0ce0;
+  --titre: "Funnel Display", "Avenir Next", system-ui, sans-serif;
+  --texte: Geist, "Helvetica Neue", system-ui, sans-serif;
+  --courbe: cubic-bezier(.2, .8, .2, 1);
+  --marge: max(5vw, 18px);
+}
+[data-mode="clair"] {
+  --fond: #fff;  --surface: #f4f4f5;  --encre: #0b0b0c;  --doux: #5a5a62;
+  --trait: #0b0b0c21;  --accent: #e8401f;  --lueur: #e8401f24;  --verre: #ffffffe0;
+}
+
+/* --- Base --------------------------------------------------------------- */
+*, ::before, ::after { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--fond) }
+body {
+  margin: 0; overflow-x: clip; background: var(--fond); color: var(--encre);
+  font: 17px/1.6 var(--texte); -webkit-font-smoothing: antialiased;
+  color-scheme: dark; transition: background .5s, color .5s;
+}
+[data-mode="clair"] body { color-scheme: light }
+h1, h2, h3, h4 { font-family: var(--titre); font-weight: 500; line-height: 1.05; margin: 0; text-wrap: balance }
+h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); letter-spacing: -.03em }
+h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -.01em }
+p { margin: 0; text-wrap: pretty }
+a { color: inherit }
+canvas { display: block; width: 100%; height: 100% }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round }
+svg .plein, svg.marque-svg { fill: currentColor; stroke: none }
+button, input, textarea { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: 0 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+[hidden] { display: none !important }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.saut { position: fixed; left: 16px; top: -80px; z-index: 30; padding: 12px 18px; background: var(--encre); color: var(--fond) }
+.saut:focus { top: 16px }
+
+/* --- Boutons et champs --------------------------------------------------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 10px 24px; border-radius: 99px; background: var(--encre); color: var(--fond);
+  font-weight: 500; text-decoration: none; line-height: 1.2;
+  transition: background .3s, color .3s, box-shadow .4s, translate .5s var(--courbe);
+}
+.bouton:hover { background: var(--accent); color: #0b0b0c; box-shadow: 0 8px 40px var(--lueur) }
+.bouton:active { scale: .97 }
+.creux { background: transparent; color: var(--encre); box-shadow: inset 0 0 0 1px var(--trait) }
+input, textarea {
+  width: 100%; min-height: 48px; padding: 11px 16px; border-radius: 14px;
+  border: 1px solid var(--trait); background: transparent; transition: border-color .3s;
+}
+input:hover, textarea:hover, input:focus, textarea:focus { border-color: var(--accent) }
+
+/* --- Écran d'ouverture --------------------------------------------------- */
+.ouverture {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: var(--fond); font: 500 clamp(1.6rem, 5vw, 3rem) var(--titre);
+  pointer-events: none; animation: ouvrir .7s 1.15s var(--courbe) forwards;
+}
+.ouverture::after {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px;
+  background: var(--accent); box-shadow: 0 0 30px 4px var(--accent);
+  animation: balayer 1.15s ease-in-out forwards;
+}
+@keyframes ouvrir { to { clip-path: inset(0 0 100% 0); visibility: hidden } }
+@keyframes balayer { from { transform: translateY(0) } to { transform: translateY(100vh) } }
+
+/* --- Navigation ---------------------------------------------------------- */
+.nav {
+  position: fixed; z-index: 10; top: 12px; inset-inline: var(--marge);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 7px 8px 7px 22px; border: 1px solid var(--trait); border-radius: 99px;
+  background: var(--verre); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+}
+.marque { font: 600 1.25rem var(--titre); text-decoration: none; padding: 8px 0 }
+#menu a { text-decoration: none; color: var(--doux); padding: 10px 14px; border-radius: 99px; transition: color .25s }
+#menu a:hover, #menu a[aria-current] { color: var(--encre) }
+.outils { display: flex; gap: 4px }
+.rond, .pilule { height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 99px; transition: background .25s, color .25s }
+.pilule { padding: 0 16px; border: 1px solid var(--trait); font-size: .94rem }
+.rond:hover, .pilule:hover { background: var(--encre); color: var(--fond) }
+#mode svg { transition: rotate .6s var(--courbe) }
+[data-mode="clair"] #mode svg { rotate: 180deg }
+.progression {
+  position: absolute; bottom: -1px; left: 26px; right: 26px; height: 2px;
+  background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0));
+}
+.panneau {
+  position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, 100%); padding: 20px;
+  display: grid; gap: 10px; border-radius: 24px; border: 1px solid var(--trait);
+  background: var(--surface); box-shadow: 0 30px 80px #0006; animation: poser .35s var(--courbe);
+}
+.panneau p { font-size: .9rem; color: var(--doux); line-height: 1.45 }
+#cle { text-transform: uppercase; font-weight: 500 }
+@keyframes poser { from { opacity: 0; translate: 0 -10px } }
+@media (min-width: 981px) { #burger { display: none } }
+@media (max-width: 980px) {
+  #menu {
+    display: none; position: absolute; top: calc(100% + 10px); inset-inline: 0; padding: 14px;
+    border-radius: 24px; border: 1px solid var(--trait); background: var(--surface); box-shadow: 0 30px 80px #0006;
+  }
+  #menu.ouvert { display: grid; animation: poser .35s var(--courbe) }
+  #menu a { font: 500 1.5rem var(--titre); color: var(--encre) }
+}
+@media (max-width: 480px) { .pilule { padding: 0; border: 0 } .pilule span { display: none } }
+
+/* --- Accueil ------------------------------------------------------------- */
+.hero { position: relative; min-height: max(100svh, 640px); display: flex; align-items: flex-end; overflow: clip; padding: 96px var(--marge) 48px }
+.hero::before {
+  content: ""; position: absolute; width: 90vmin; aspect-ratio: 1; right: 2vw; top: 5vh; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--lueur), transparent); opacity: .7;
+}
+#empreinte { position: absolute; inset: 0; touch-action: pan-y }
+.hero-texte { position: relative; pointer-events: none; max-width: 100% }
+.hero-texte a { pointer-events: auto }
+h1 { font-size: clamp(3.4rem, 12.2vw, 11.5rem); line-height: .88; letter-spacing: -.05em; margin-left: -.04em }
+.titre { margin-top: 28px; font: 500 clamp(1.25rem, 2.1vw, 1.75rem)/1.2 var(--titre) }
+.slogan { margin-top: 8px; color: var(--doux); font-size: 1.1rem }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
+.formes { z-index: 1; position: absolute; right: var(--marge); bottom: 48px; display: flex; padding: 4px; border: 1px solid var(--trait); border-radius: 99px; background: var(--surface) }
+.formes button { min-height: 44px; padding: 0 16px; border-radius: 99px; font-size: .94rem; color: var(--doux); transition: .3s }
+.formes button:hover { color: var(--encre) }
+.formes [aria-pressed="true"] { background: var(--encre); color: var(--fond) !important }
+@media (max-width: 900px) {
+  .hero { min-height: max(100svh, 780px); flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 24px; padding-bottom: 28px }
+  .formes { position: relative; right: auto; bottom: auto; order: -1; margin-top: auto; margin-bottom: 0 }
+  .hero-texte { order: 0 }
+  h1 { font-size: clamp(3.4rem, 17vw, 8rem) }
+  .titre { margin-top: 18px } .actions { margin-top: 20px }
+}
+
+/* --- Bandes -------------------------------------------------------------- */
+.bande { padding: clamp(80px, 11vw, 170px) var(--marge) 0; max-width: 1480px; margin-inline: auto }
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: clamp(28px, 4vw, 56px) }
+.entete p { color: var(--doux); max-width: 38ch }
+.apropos h2 { max-width: 17ch; font-size: clamp(2.5rem, 7vw, 6.4rem) }
+.colonnes { display: grid; gap: 36px; margin-top: clamp(40px, 6vw, 90px) }
+.colonnes p { margin-top: 12px; color: var(--doux) }
+@media (min-width: 800px) { .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px } }
+
+/* Apparition au défilement : la classe .attend est posée par JS, donc rien n'est caché sans lui */
+.monte { transition: opacity .9s var(--courbe), translate .9s var(--courbe); transition-delay: var(--d, 0s) }
+.attend { opacity: 0; translate: 0 48px }
+
+/* --- Compétences --------------------------------------------------------- */
+.pile { display: grid; gap: 44px }
+.famille { display: grid; gap: 18px }
+.famille ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px }
+.outil {
+  --x: 50%; --y: 50%; position: relative; overflow: hidden; display: grid; gap: 26px; align-content: space-between; min-height: 132px; padding: 18px;
+  border-radius: 20px; background: var(--surface); box-shadow: inset 0 1px 0 var(--trait);
+  transition: translate .5s var(--courbe);
+}
+.outil::before, .carte::before { /* halo qui suit le pointeur */
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none;
+  background: radial-gradient(240px circle at var(--x) var(--y), var(--lueur), transparent);
+}
+.outil small { display: block; margin-top: 4px; color: var(--doux); font-size: .85rem }
+.outil span { line-height: 1.3; hyphens: auto }
+.outil:hover { translate: 0 -5px }
+.outil:hover::before, .carte:hover::before { opacity: 1 }
+.outil svg { width: 32px; height: 32px; transition: color .3s, scale .5s var(--courbe); transform-origin: left }
+.outil:hover svg { color: var(--accent); scale: 1.12 }
+@media (min-width: 900px) {
+  .famille { grid-template-columns: 220px minmax(0, 1fr) }
+}
+
+/* --- Projets ------------------------------------------------------------- */
+.projets { display: grid; gap: 16px }
+.carte {
+  --x: 50%; --y: 50%; position: relative; overflow: hidden; display: flex; flex-direction: column;
+  border-radius: 28px; background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--trait), 0 30px 60px -30px #0008;
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+[data-mode="clair"] .carte { box-shadow: 0 30px 60px -36px #0b0b0c55 }
+.carte.monte { transition: opacity .9s var(--courbe), translate .9s var(--courbe), transform .4s ease-out }
+.apercu { position: relative; height: clamp(230px, 30vw, 340px) }
+.apercu canvas { position: absolute; inset: 0 }
+#demo-groupes { cursor: crosshair }
+.legende { position: relative; padding: 22px clamp(20px, 2.4vw, 34px) 30px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+.legende h3, .legende h4 { font-size: clamp(1.4rem, 2.2vw, 1.9rem) }
+.legende p { color: var(--doux); max-width: 54ch }
+.legende small { color: var(--doux); font-size: .85rem }
+.commande { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: auto; padding-top: 12px }
+.commande input { flex: 1 1 160px; width: auto; border-radius: 99px }
+output { font-variant-numeric: tabular-nums; font-size: .95rem }
+output.alerte { color: var(--accent) }
+.essais { margin: clamp(56px, 7vw, 100px) 0 24px }
+.essais h3 { font-size: clamp(1.6rem, 3vw, 2.4rem) }
+.apercu img { width: 100%; height: 100%; object-fit: cover }
+.dessin { width: 100%; height: 100%; padding-top: 22px; fill: var(--encre); stroke: none }
+.dessin line { stroke: var(--doux); stroke-width: 1; opacity: .5; stroke-dasharray: 5 6 }
+.dessin .vif { fill: var(--accent) }
+.dessin rect { transform-box: fill-box; transform-origin: bottom }
+.carte:hover .reseau line { animation: circuler .7s linear infinite; stroke: var(--accent) }
+.carte:hover .reprise rect { animation: relever .7s calc(var(--i) * 22ms) var(--courbe) backwards }
+.carte:hover .formation .vif { animation: battre 1s ease-in-out infinite alternate }
+.formation .vif { transform-box: fill-box; transform-origin: center }
+@keyframes circuler { to { stroke-dashoffset: -11 } }
+@keyframes relever { from { transform: scaleY(.05) } }
+@keyframes battre { to { transform: scale(1.35) } }
+@media (min-width: 800px) {
+  .projets { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .large { grid-column: 1 / -1 }
+  .large .apercu { height: 380px }
+}
+
+@media (min-width: 1000px) {
+  .trois { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .trois .apercu { height: 260px }
+}
+
+/* --- Parcours ------------------------------------------------------------ */
+.volet { margin: clamp(44px, 5vw, 72px) 0 18px; color: var(--accent) }
+.entete + #frise .volet:first-child { margin-top: 0 }
+.frise { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait) }
+.frise li { display: grid; gap: 6px 40px; padding: 26px 0; border-bottom: 1px solid var(--trait); transition: opacity .9s var(--courbe), translate .9s var(--courbe), padding .5s var(--courbe) }
+.frise li:hover { padding-left: 16px }
+.frise h4 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15 }
+.frise strong { font-weight: 500 }
+.dates, .frise p { color: var(--doux) }
+.certifs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px }
+.certifs li { padding: 11px 20px; border-radius: 99px; background: var(--surface) }
+.certifs span { margin-left: 10px; color: var(--doux) }
+@media (min-width: 800px) { .frise li { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); align-items: baseline } }
+
+/* --- Contact : la page s'inverse ----------------------------------------- */
+.contact {
+  --fond: #fff; --encre: #0b0b0c; --doux: #55555d; --trait: #0b0b0c40; --accent: #ff4d2e; --lueur: #ff4d2e55;
+  margin-top: clamp(90px, 12vw, 180px); padding: clamp(64px, 9vw, 140px) var(--marge);
+  background: var(--fond); color: var(--encre); color-scheme: light; border-radius: 40px 40px 0 0;
+}
+[data-mode="clair"] .contact { --fond: #0b0b0c; --encre: #fff; --doux: #a9a9b0; --trait: #ffffff45; color-scheme: dark }
+.contact-grille { max-width: 1340px; margin: auto; display: grid; gap: 48px }
+.contact h2 { font-size: clamp(2.8rem, 7.4vw, 6.6rem) }
+.contact h2 + p { margin-top: 22px; color: var(--doux); font-size: 1.1rem; max-width: 36ch }
+.reseaux { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px }
+.reseaux a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--trait); text-decoration: none; transition: .3s }
+.reseaux a:hover { background: var(--accent); color: #0b0b0c; border-color: transparent }
+form { display: grid; gap: 8px; align-content: start }
+form input, form textarea { margin-bottom: 12px }
+form .bouton { justify-self: start }
+textarea { resize: vertical }
+[aria-invalid="true"] { border-color: var(--accent); border-width: 2px }
+@media (min-width: 900px) { .contact-grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 80px } }
+footer { background: #fff; color: #0b0b0c; padding: 24px var(--marge) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .95rem }
+[data-mode="clair"] footer { background: #0b0b0c; color: #fff }
+footer a { padding: 10px 0 }
+
+/* --- Mouvement réduit ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, ::before, ::after { animation: none !important; transition: none !important }
+  .ouverture { display: none }
+}

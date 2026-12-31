@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr" data-mode="sombre">
+<head>
+<meta charset="utf-8">
+<title>Ghislain Tchomne</title>
+<meta name="claude:search" content="Portfolio personnel en français d'un informaticien spécialisé en science des données et cybersécurité. On y manipule une empreinte digitale faite de points, trois démonstrations interactives et un bouton qui chiffre toute la page. Noir et blanc, accent vermillon, thème clair ou sombre. Aussi : site vitrine, CV en ligne.">
+<meta name="description" content="Ghislain Tchomne, science des données et cybersécurité.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Thème appliqué avant le premier affichage, pour éviter un flash. Sombre par défaut.
+  try { document.documentElement.dataset.mode = localStorage.getItem('mode') || 'sombre' } catch {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Écran d'ouverture : le nom se déchiffre. Il disparaît en CSS, même sans JavaScript. -->
+<div class="ouverture" aria-hidden="true"><span id="ouverture-nom">Ghislain Tchomne</span></div>
+
+<header class="nav">
+  <a class="marque" href="#accueil" aria-label="Ghislain Tchomne, retour à l'accueil">GT</a>
+  <nav id="menu" aria-label="Navigation principale">
+    <a href="#apropos">À propos</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="outils">
+    <button id="ouvrir-chiffre" class="pilule" aria-expanded="false" aria-controls="panneau-chiffre">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3m-4 4 3 3"/></svg>
+      <span>Chiffrer la page</span>
+    </button>
+    <button id="mode" class="rond" aria-label="Passer au thème clair">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="plein"/></svg>
+    </button>
+    <button id="burger" class="rond" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </div>
+  <i class="progression" aria-hidden="true"></i>
+
+  <!-- Interaction signature : un vrai chiffre de Vigenère appliqué à tout le texte -->
+  <div id="panneau-chiffre" class="panneau" hidden>
+    <label for="cle">Clé de chiffrement</label>
+    <input id="cle" value="GHISLAIN" maxlength="24" autocomplete="off" spellcheck="false">
+    <button id="chiffrer" class="bouton">Chiffrer</button>
+    <p id="etat-chiffre" role="status">Chiffre de Vigenère : chaque lettre est décalée selon la clé. Changez la clé, tout le texte change.</p>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section id="accueil" class="hero">
+    <canvas id="empreinte" role="img" aria-label="Empreinte digitale composée de milliers de points de données, balayée par un trait lumineux"></canvas>
+    <div class="hero-texte">
+      <h1 id="nom">Ghislain<br>Tchomne</h1>
+      <p class="titre">Science des données et cybersécurité</p>
+      <p class="slogan">Faire parler les données, sans jamais les trahir.</p>
+      <div class="actions">
+        <a class="bouton aimant" href="#projets">Voir les projets</a>
+        <a class="bouton creux aimant" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="formes" role="group" aria-label="Forme du nuage de points">
+      <button data-forme="0" aria-pressed="true">Empreinte</button>
+      <button data-forme="1" aria-pressed="false">Données</button>
+      <button data-forme="2" aria-pressed="false">Cadenas</button>
+    </div>
+  </section>
+
+  <section id="apropos" class="bande apropos">
+    <h2 class="monte">Une donnée n'a de valeur que si l'on peut lui faire confiance.</h2>
+    <div class="colonnes">
+      <div class="monte">
+        <h3>Qui je suis</h3>
+        <p>J'ai 19 ans d'expérience en technologies de l'information. Depuis 2025, je poursuis une maîtrise en informatique à l'UQO, tournée vers la science des données et la cybersécurité.</p>
+      </div>
+      <div class="monte">
+        <h3>Ma façon de travailler</h3>
+        <p>Rigueur, autonomie et pédagogie. J'ai dirigé des équipes techniques, et j'aime rendre une notion complexe claire pour quelqu'un dont ce n'est pas le métier.</p>
+      </div>
+      <div class="monte">
+        <h3>Ma vision</h3>
+        <p>L'analyse rend la sécurité plus lucide, la sécurité rend l'analyse plus fiable. Je veux construire des systèmes où l'une ne va pas sans l'autre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences" class="bande">
+    <div class="entete monte">
+      <h2>Compétences</h2>
+      <p>Deux spécialités, bâties sur l'administration de systèmes en production.</p>
+    </div>
+    <div id="pile" class="pile"></div>
+  </section>
+
+  <section id="projets" class="bande">
+    <div class="entete monte">
+      <h2>Projets</h2>
+      <p>Ce que j'ai mis en place et maintenu en service.</p>
+    </div>
+
+    <!-- Réalisations : générées depuis js/contenu.js -->
+    <div id="mes-projets" class="projets trois"></div>
+
+    <div class="entete essais monte">
+      <h3>À manipuler ici même</h3>
+      <p>Trois démonstrations qui tournent dans votre navigateur.</p>
+    </div>
+
+    <div class="projets">
+      <article class="carte large monte">
+        <div class="apercu"><canvas id="demo-trafic" role="img" aria-label="Courbe de trafic simulé avec anomalies signalées"></canvas></div>
+        <div class="legende">
+          <h4>Détecter une intrusion dans le trafic</h4>
+          <p>Chaque mesure est comparée à la moyenne glissante. Au-delà de trois écarts-types et demi, l'alerte tombe.</p>
+          <div class="commande">
+            <button id="attaque" class="bouton">Simuler une attaque</button>
+            <output id="trafic-etat" data-vif>Trafic normal</output>
+          </div>
+          <small>Données simulées</small>
+        </div>
+      </article>
+
+      <article class="carte monte">
+        <div class="apercu"><canvas id="demo-groupes" role="img" aria-label="Regroupement automatique de points par k-moyennes"></canvas></div>
+        <div class="legende">
+          <h4>Trouver des groupes sans étiquettes</h4>
+          <p>L'algorithme des k-moyennes, étape par étape. Cliquez dans le nuage pour ajouter des points.</p>
+          <div class="commande">
+            <button id="relancer" class="bouton creux">Nouveau nuage</button>
+            <output id="groupes-etat" data-vif></output>
+          </div>
+        </div>
+      </article>
+
+      <article class="carte monte">
+        <div class="apercu"><canvas id="demo-hachage" role="img" aria-label="Les 256 bits de l'empreinte SHA-256 du texte saisi"></canvas></div>
+        <div class="legende">
+          <h4>Voir l'empreinte d'un message</h4>
+          <p>Les 256 bits du SHA-256 de votre texte. Modifiez une seule lettre : environ la moitié bascule.</p>
+          <div class="commande">
+            <label for="message-test" class="cache">Texte à hacher</label>
+            <input id="message-test" value="Bonjour" maxlength="80" autocomplete="off" spellcheck="false">
+            <output id="hachage-etat" data-vif></output>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="parcours" class="bande">
+    <div class="entete monte"><h2>Parcours</h2></div>
+    <div id="frise"></div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="contact-grille">
+      <div>
+        <h2>Parlons de vos données.</h2>
+        <p>Un stage, un poste, une mission ou une question : écrivez-moi quelques lignes. Je travaille en français, avec un anglais intermédiaire.</p>
+        <ul id="reseaux" class="reseaux"></ul>
+      </div>
+      <form id="formulaire" novalidate>
+        <label for="f-nom">Nom</label>
+        <input id="f-nom" name="nom" autocomplete="name" required>
+        <label for="f-email">Courriel</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="5" required></textarea>
+        <button class="bouton">Préparer le message</button>
+        <p id="f-etat" role="status"></p>
+        <div id="f-suite" class="commande" hidden>
+          <a id="f-ouvrir" class="bouton creux" hidden>Ouvrir ma messagerie</a>
+          <button type="button" id="f-copier" class="bouton creux">Copier le message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="annee">2026</span> Ghislain Tchomne</span>
+  <a href="#accueil">Haut de page</a>
+</footer>
+
+<script src="js/icones.js"></script>
+<script src="js/contenu.js"></script>
+<script src="js/empreinte.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/app.js"></script>
+<!-- Conserve la saisie quand la version hébergée sur claude.ai est mise à jour. Sans effet ailleurs. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
